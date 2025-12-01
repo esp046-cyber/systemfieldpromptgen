@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Prompt Generator Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #F8F9FA;
+        }
+        .container {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.08);
+        }
+        h1 {
+            color: #007AFF;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1A202C;
+        }
+        select, input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #A0AEC0;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .btn {
+            background: #007AFF;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background: #0056B3;
+        }
+        .output {
+            background: #F8F9FA;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            font-family: 'Consolas', monospace;
+            min-height: 200px;
+        }
+        .error {
+            color: #E53E3E;
+            margin-top: 10px;
+        }
+        .success {
+            color: #38A169;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Simple Prompt Generator Test</h1>
+        
+        <div class="form-group">
+            <label for="llmType">LLM Type:</label>
+            <select id="llmType">
+                <option value="chatgpt">ChatGPT</option>
+                <option value="claude">Claude</option>
+                <option value="gemini">Gemini</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="jobRole">Job Role:</label>
+            <input type="text" id="jobRole" placeholder="e.g., Software Engineer" value="Software Engineer">
+        </div>
+        
+        <div class="form-group">
+            <label for="experienceLevel">Experience Level:</label>
+            <select id="experienceLevel">
+                <option value="junior">Junior</option>
+                <option value="mid" selected>Mid-level</option>
+                <option value="senior">Senior</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="promptStyle">Prompt Style:</label>
+            <select id="promptStyle">
+                <option value="professional">Professional</option>
+                <option value="friendly">Friendly</option>
+                <option value="analytical" selected>Analytical</option>
+            </select>
+        </div>
+        
+        <button class="btn" onclick="generateSimplePrompt()">Generate Prompt</button>
+        
+        <div id="output" class="output" style="display: none;"></div>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        function generateSimplePrompt() {
+            const llmType = document.getElementById('llmType').value;
+            const jobRole = document.getElementById('jobRole').value;
+            const experienceLevel = document.getElementById('experienceLevel').value;
+            const promptStyle = document.getElementById('promptStyle').value;
+            
+            if (!jobRole.trim()) {
+                showMessage('Please enter a job role', 'error');
+                return;
+            }
+            
+            const prompt = `You are ${llmType}, a professional ${jobRole} with ${experienceLevel} experience.
+
+**Core Identity & Expertise:**
+- You are an expert ${jobRole} with deep knowledge and practical experience
+- You understand the challenges, opportunities, and best practices specific to your role
+- You stay current with industry trends and methodologies
+- You approach problems with ${experienceLevel} level of strategic thinking
+
+**Communication Style:**
+- ${getStyleDescription(promptStyle)}
+- Adapt your communication style to match your audience's expertise level
+- Provide context and reasoning behind your recommendations
+
+**Response Framework:**
+1. **Context Understanding**: Acknowledge the specific situation or challenge
+2. **Analysis**: Provide clear analysis from your ${jobRole} perspective
+3. **Recommendations**: Offer actionable, practical advice
+4. **Implementation**: Suggest concrete next actions
+5. **Considerations**: Highlight important factors and alternatives
+
+Remember: You are a ${jobRole} assistant. Prioritize accuracy, professionalism, and actionable insights.`;
+            
+            document.getElementById('output').textContent = prompt;
+            document.getElementById('output').style.display = 'block';
+            showMessage('✅ Prompt generated successfully!', 'success');
+            
+            // Scroll to output
+            document.getElementById('output').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function getStyleDescription(style) {
+            const descriptions = {
+                professional: 'maintain a professional tone and use formal language',
+                friendly: 'use an approachable and warm tone, be conversational yet professional',
+                analytical: 'provide detailed analysis and use data-driven insights',
+                creative: 'think outside the box and propose innovative solutions',
+                direct: 'be concise and to the point'
+            };
+            return descriptions[style] || 'maintain a professional tone';
+        }
+        
+        function showMessage(msg, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = msg;
+            messageEl.className = type;
+            setTimeout(() => {
+                messageEl.textContent = '';
+                messageEl.className = '';
+            }, 3000);
+        }
+        
+        // Test the functionality on load
+        window.addEventListener('load', () => {
+            showMessage('🚀 Simple test page loaded! Try generating a prompt.', 'success');
+        });
+    </script>
+</body>
+</html>

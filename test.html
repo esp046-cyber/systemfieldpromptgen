@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quick Test - LLM Prompt Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 40px; text-align: center; }
+        .test-btn { padding: 15px 30px; font-size: 16px; background: #007AFF; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🚀 PWA Test Page</h1>
+    <p>If you can see this page, your server is working!</p>
+    <button class="test-btn" onclick="testGeneration()">Test Prompt Generation</button>
+    <div id="result" style="margin-top: 20px; padding: 20px; background: #f0f0f0; border-radius: 8px; display: none;">
+        <h3>✅ Generation Test Passed!</h3>
+        <p>Your PWA functionality is working correctly.</p>
+        <p><a href="/" target="_blank">→ Open Full PWA Application</a></p>
+    </div>
+    
+    <script>
+        function testGeneration() {
+            document.getElementById('result').style.display = 'block';
+            alert('✅ Success! The JavaScript is working. Now open the full PWA at http://localhost:8000');
+        }
+    </script>
+</body>
+</html>

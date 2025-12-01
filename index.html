@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Prompt Generator - Professional System Prompt Creator</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Generate professional system prompts for any LLM and job role. Create tailored AI assistant instructions for your specific needs.">
+    <meta name="theme-color" content="#007AFF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Prompt Generator">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.png">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header-title">LLM Prompt Generator</h1>
+            <p class="header-subtitle">Create professional system prompts for any LLM and job role</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="grid-layout">
+                <!-- Left Column: Configuration -->
+                <div class="config-panel">
+                    <!-- Quick Templates -->
+                    <section class="section">
+                        <h2 class="section-title">Quick Templates</h2>
+                        <div class="template-gallery" id="templateGallery">
+                            <!-- Templates will be populated by JavaScript -->
+                        </div>
+                    </section>
+
+                    <!-- Configuration Form -->
+                    <section class="section">
+                        <h2 class="section-title">Configuration</h2>
+                        <form class="config-form" id="configForm" onsubmit="return false;">
+                            <div class="form-group">
+                                <label for="llmType" class="form-label">LLM Type</label>
+                                <select id="llmType" class="form-input" required>
+                                    <option value="">Select LLM</option>
+                                    <option value="chatgpt">ChatGPT / GPT-4</option>
+                                    <option value="claude">Claude</option>
+                                    <option value="gemini">Gemini</option>
+                                    <option value="llama">Llama</option>
+                                    <option value="mistral">Mistral</option>
+                                    <option value="grok">Grok</option>
+                                    <option value="custom">Custom LLM</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="jobRole" class="form-label">Job Role</label>
+                                <input type="text" id="jobRole" class="form-input" placeholder="e.g., Software Engineer" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="experienceLevel" class="form-label">Experience Level</label>
+                                <select id="experienceLevel" class="form-input">
+                                    <option value="junior">Junior (0-2 years)</option>
+                                    <option value="mid" selected>Mid-level (3-7 years)</option>
+                                    <option value="senior">Senior (8+ years)</option>
+                                    <option value="expert">Expert/Lead</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="industry" class="form-label">Industry</label>
+                                <select id="industry" class="form-input">
+                                    <option value="technology">Technology</option>
+                                    <option value="marketing">Marketing & Sales</option>
+                                    <option value="finance">Finance & Banking</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="education">Education</option>
+                                    <option value="consulting">Consulting</option>
+                                    <option value="media">Media & Entertainment</option>
+                                    <option value="retail">Retail & E-commerce</option>
+                                    <option value="manufacturing">Manufacturing</option>
+                                    <option value="legal">Legal</option>
+                                    <option value="general" selected>General/Business</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="promptStyle" class="form-label">Prompt Style</label>
+                                <select id="promptStyle" class="form-input">
+                                    <option value="professional">Professional</option>
+                                    <option value="friendly">Friendly & Approachable</option>
+                                    <option value="analytical">Analytical & Detailed</option>
+                                    <option value="creative">Creative & Innovative</option>
+                                    <option value="direct">Direct & Concise</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="additionalContext" class="form-label">Additional Context (Optional)</label>
+                                <textarea id="additionalContext" class="form-input form-textarea" rows="3" placeholder="Any specific requirements, constraints, or context..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" id="generateBtn">
+                                <span>Generate Prompt</span>
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- Saved Prompts -->
+                    <section class="section">
+                        <h2 class="section-title">Saved Prompts</h2>
+                        <div class="saved-prompts" id="savedPrompts">
+                            <!-- Saved prompts will be populated by JavaScript -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column: Preview & Editor -->
+                <div class="preview-panel">
+                    <section class="section">
+                        <div class="preview-header">
+                            <h2 class="section-title">Generated System Prompt</h2>
+                            <div class="preview-actions">
+                                <button class="btn btn-secondary" id="copyBtn" disabled>
+                                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/>
+                                        <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+                                    </svg>
+                                    Copy
+                                </button>
+                                <button class="btn btn-secondary" id="saveBtn" disabled>
+                                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/>
+                                    </svg>
+                                    Save
+                                </button>
+                                <button class="btn btn-secondary" id="exportBtn" disabled>
+                                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                                        <path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z"/>
+                                    </svg>
+                                    Export
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="prompt-preview" id="promptPreview">
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <svg width="48" height="48" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zM9.5 1.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="empty-title">Ready to Generate</h3>
+                                <p class="empty-description">Configure your settings and click "Generate Prompt" to create your system prompt</p>
+                            </div>
+                        </div>
+
+                        <div class="prompt-editor" id="promptEditor" style="display: none;">
+                            <textarea id="promptTextarea" class="editor-textarea" placeholder="Your generated prompt will appear here..."></textarea>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" id="applyChangesBtn">Apply Changes</button>
+                                <button class="btn btn-secondary" id="resetBtn">Reset to Generated</button>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-outline" id="editToggleBtn" style="display: none;">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708L10.5 8.207l-3 3a.5.5 0 0 1-.708-.708L9.793 7.5 6.999 4.707a.5.5 0 0 1 0-.707L7.5 2.5l3-3L12.146.146zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5H14v-.5a.5.5 0 0 1 .5-.5h.5v.5a.5.5 0 0 1-.5.5H14v-.5a.5.5 0 0 1-.5-.5h-.5v-.5a.5.5 0 0 1-.5-.5H14V9.707l-1.207-.707z"/>
+                                </svg>
+                                Edit Prompt
+                            </button>
+                            <button class="btn btn-outline" id="clearBtn">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                    <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                                </svg>
+                                Clear
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification -->
+    <div class="notification" id="notification" style="display: none;">
+        <div class="notification-content">
+            <span class="notification-message" id="notificationMessage"></span>
+            <button class="notification-close" id="notificationClose">&times;</button>
+        </div>
+    </div>
+
+    <!-- Offline Banner -->
+    <div class="offline-banner" id="offlineBanner" style="display: none;">
+        <span>You're offline - saved prompts and templates are still available</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
